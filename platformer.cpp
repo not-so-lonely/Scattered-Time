@@ -166,10 +166,16 @@ void UpdateMovingPlatforms(Player *player, EnvItem *envItems, int count, float d
 
         float dist = Vector2Distance((Vector2){ item->rect.x, item->rect.y }, item->startPos);
         if (dist >= item->moveRange) {
-            if (item->moveDirection > 0) item->rect.x = item->startPos.x + item->moveRange;
-            else                         item->rect.x = item->startPos.x - item->moveRange;
+            float vlen = Vector2Length(item->velocity);
+            if (vlen > 0.0001f) {
+                float vx = item->velocity.x / vlen;
+                float vy = item->velocity.y / vlen;
+                item->rect.x = item->startPos.x + vx * item->moveRange;
+                item->rect.y = item->startPos.y + vy * item->moveRange;
+            }
             item->moveDirection *= -1;
             item->velocity.x *= -1;
+            item->velocity.y *= -1;
         }
 
         if (player != nullptr && !player->isDead && player->standingOn == i) {

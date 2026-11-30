@@ -43,11 +43,14 @@ typedef struct EnvItem {
     Texture2D *texture;
 } EnvItem;
 
+static Rectangle PlayerAABB(const Player *p);
+static bool CheckDangers(Player *p, EnvItem *items, int n);
+static bool ResolveHorizontal(Player *p, EnvItem *items, int n, float dx);
+static int ResolveVertical(Player *p, EnvItem *items, int n, float dy);
 void UpdateTimeScale(TimeState *t, float realDelta);
 void UpdateMovingPlatforms(Player *player, EnvItem *envItems, int count, float delta);
 void RespawnPlayer(Player *player);
 void UpdatePlayer(Player *player, EnvItem *envItems, int envItemsLength, float delta);
-void UpdateMovingPlatforms(EnvItem *envItems, int count, float delta);
 void UpdateCameraCenter(Camera2D *camera, Player *player, EnvItem *envItems, int envItemsLength, float delta, int width, int height);
 void UpdateCameraCenterInsideMap(Camera2D *camera, Player *player, EnvItem *envItems, int envItemsLength, float delta, int width, int height);
 void UpdateCameraCenterSmoothFollow(Camera2D *camera, Player *player, EnvItem *envItems, int envItemsLength, float delta, int width, int height);
