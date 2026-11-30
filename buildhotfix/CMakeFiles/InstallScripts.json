@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/korn/oslabgit/buildhotfix/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

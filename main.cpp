@@ -208,10 +208,10 @@ int main() {
                                         (float)e->texture->height };
                         DrawTexturePro(*e->texture, src, e->rect,
                                       (Vector2){ 0.0f, 0.0f }, 0.0f, WHITE);
-                    } else {
+                    } 
+                    else {
                         DrawRectangleRec(e->rect, e->color);
-                    }
-                DrawRectangleRec(envItems[i].rect, envItems[i].color);                                           
+                    }                                          
                 }
                 //TRACKING EYES !!DONT TOUCH!!
                 DrawCircleV(scleraLeftPosition, scleraRadius, LIGHTGRAY);
