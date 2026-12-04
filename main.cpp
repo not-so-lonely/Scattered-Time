@@ -2,6 +2,15 @@
 #include "raylib.h"
 #include "raymath.h"
 #include "assets.h"
+#include "menu.h"
+
+static Texture2D LoadTextureOrPlaceholder(const char *path, Image placeholder) {
+    Texture2D tex = { 0 };
+    if (FileExists(path)) tex = LoadTexture(path);
+    if (tex.id == 0)      tex = LoadTextureFromImage(placeholder);
+    UnloadImage(placeholder);
+    return tex;
+}
 
 int main() {
     //initialazing windows W and H and window itself
@@ -106,6 +115,42 @@ int main() {
     camera.rotation = 0.0f;
     camera.zoom = 0.7f;
 
+    //MAIN MENU
+    bool haveLogo   = FileExists("resources/menu_logo.png");
+    bool haveButton = FileExists("resources/menu_play.png");
+
+    Texture2D menuBg = LoadTextureOrPlaceholder("resources/menu_bg.png",
+        GenImageGradientLinear(GetScreenWidth(), GetScreenHeight(),
+                           0, DARKBLUE, BLACK));
+
+    Texture2D menuLogo = LoadTextureOrPlaceholder("resources/menu_logo.png",
+        GenImageColor(500, 160, BLANK));
+
+    Texture2D menuBtnNormal = LoadTextureOrPlaceholder("resources/menu_play.png",
+        GenImageColor(320, 90, DARKGREEN));
+
+    Texture2D menuBtnHover = LoadTextureOrPlaceholder("resources/menu_play_hover.png",
+        GenImageColor(320, 90, LIME));
+    Menu menu;
+        InitMenu(&menu, &menuBg, &menuLogo, haveLogo);
+
+    Rectangle playBtnRect = {
+        (GetScreenWidth() - (float)menuBtnNormal.width) / 2.0f,
+        GetScreenHeight() * 0.55f,
+        (float)menuBtnNormal.width,
+        (float)menuBtnNormal.height
+    };
+    Rectangle quitBtnRect = { playBtnRect.x, playBtnRect.y + playBtnRect.height + 20.0f,
+                              playBtnRect.width, playBtnRect.height };
+
+    // label = NULL для кастомных текстур с готовой надписью; иначе строка
+    MenuAddButton(&menu, playBtnRect, &menuBtnNormal, &menuBtnHover,
+                  haveButton ? NULL : "PLAY");
+    MenuAddButton(&menu, quitBtnRect, &menuBtnNormal, &menuBtnHover,
+                  haveButton ? NULL : "QUIT");
+
+    GameScreen screen = kScreenMenu;
+
 
     //game target fps
     SetTargetFPS(60);
@@ -113,6 +158,30 @@ int main() {
 
     //MAIN GAME LOOP
     while (!WindowShouldClose()) {
+        float realDelta = GetFrameTime();
+        if (realDelta > 0.05f) realDelta = 0.05f;
+
+        if (screen == kScreenMenu) {
+            int action = UpdateMenu(&menu, realDelta);
+
+            if (action == 0) {
+                player.position = (Vector2){ pDW*2 + pDW/2, pDH+128-32 };
+                player.speed = 0.0f;
+                player.canJump = false;
+                player.isDead = false;
+                player.standingOn = -1;
+                player.safepos = (Vector2){ player.position.x, 352.0f };
+                time.scale = 1.0f;
+                time.targetScale = 1.0f;
+                screen = kScreenPlaying;
+            } else if (action == 1) {
+                break; 
+            }
+
+            BeginDrawing();
+                DrawMenu(&menu);
+            EndDrawing();
+        } else {
         //making player state update
         float deltaTime = GetFrameTime();
         UpdateTimeScale(&time, deltaTime);
@@ -274,6 +343,7 @@ int main() {
             
         EndDrawing();  
     }
+}
 
 
     //necessary - UNLOAD ALL THE TEXTURES

@@ -43,6 +43,11 @@ typedef struct EnvItem {
     Texture2D *texture;
 } EnvItem;
 
+typedef enum GameScreen {
+    kScreenMenu,
+    kScreenPlaying
+} GameScreen;
+
 static Rectangle PlayerAABB(const Player *p);
 static bool CheckDangers(Player *p, EnvItem *items, int n);
 static bool ResolveHorizontal(Player *p, EnvItem *items, int n, float dx);
