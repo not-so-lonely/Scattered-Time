@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/Zeitraffer.dir/link.d CMakeFiles/Zeitraffer.dir/main.cpp.o CMakeFiles/Zeitraffer.dir/platformer.cpp.o CMakeFiles/Zeitraffer.dir/assets.cpp.o CMakeFiles/Zeitraffer.dir/menu.cpp.o -o Zeitraffer  /usr/lib/libraylib.so.6.2.0 -lm

@@ -1,0 +1,3 @@
+/home/gnoiniy/Documents/code/stupid-horror-game-srol4ik/build2/CMakeFiles/Zeitraffer.dir
+/home/gnoiniy/Documents/code/stupid-horror-game-srol4ik/build2/CMakeFiles/edit_cache.dir
+/home/gnoiniy/Documents/code/stupid-horror-game-srol4ik/build2/CMakeFiles/rebuild_cache.dir
